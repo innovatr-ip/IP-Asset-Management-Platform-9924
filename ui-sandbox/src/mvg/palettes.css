@@ -1,0 +1,70 @@
+/* Candidate palettes for the sandbox. Classes go on <html>; the :root prefix
+   makes them outrank the base theme in index.css. Each overrides the accent
+   tokens only; neutrals come from the base theme. The status colours (positive, caution,
+   negative) are shared so margin colours mean the same in every palette. */
+
+:root {
+  --positive: oklch(0.55 0.14 155);
+  --caution: oklch(0.65 0.15 70);
+  --negative: oklch(0.55 0.2 27);
+}
+
+.dark {
+  --positive: oklch(0.72 0.15 155);
+  --caution: oklch(0.8 0.14 80);
+  --negative: oklch(0.7 0.18 25);
+}
+
+@theme inline {
+  --color-positive: var(--positive);
+  --color-caution: var(--caution);
+  --color-negative: var(--negative);
+}
+
+:root.palette-indigo {
+  --primary: oklch(0.47 0.2 268);
+  --primary-foreground: oklch(0.98 0 0);
+  --ring: oklch(0.47 0.2 268);
+  --sidebar-primary: oklch(0.47 0.2 268);
+  --chart-1: oklch(0.47 0.2 268);
+  --chart-2: oklch(0.65 0.13 268);
+  --chart-3: oklch(0.82 0.07 268);
+}
+:root.dark.palette-indigo {
+  --primary: oklch(0.7 0.15 268);
+  --primary-foreground: oklch(0.18 0.03 268);
+  --ring: oklch(0.7 0.15 268);
+  --sidebar-primary: oklch(0.7 0.15 268);
+}
+
+:root.palette-teal {
+  --primary: oklch(0.5 0.1 190);
+  --primary-foreground: oklch(0.98 0 0);
+  --ring: oklch(0.5 0.1 190);
+  --sidebar-primary: oklch(0.5 0.1 190);
+  --chart-1: oklch(0.5 0.1 190);
+  --chart-2: oklch(0.68 0.09 190);
+  --chart-3: oklch(0.84 0.05 190);
+}
+:root.dark.palette-teal {
+  --primary: oklch(0.75 0.11 190);
+  --primary-foreground: oklch(0.2 0.03 190);
+  --ring: oklch(0.75 0.11 190);
+  --sidebar-primary: oklch(0.75 0.11 190);
+}
+
+:root.palette-ember {
+  --primary: oklch(0.55 0.19 40);
+  --primary-foreground: oklch(0.98 0 0);
+  --ring: oklch(0.55 0.19 40);
+  --sidebar-primary: oklch(0.55 0.19 40);
+  --chart-1: oklch(0.55 0.19 40);
+  --chart-2: oklch(0.7 0.14 50);
+  --chart-3: oklch(0.85 0.07 60);
+}
+:root.dark.palette-ember {
+  --primary: oklch(0.72 0.16 45);
+  --primary-foreground: oklch(0.2 0.04 40);
+  --ring: oklch(0.72 0.16 45);
+  --sidebar-primary: oklch(0.72 0.16 45);
+}

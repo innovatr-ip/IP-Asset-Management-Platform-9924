@@ -43,3 +43,13 @@ npm run build
 - Geist font is bundled, so no remote font request.
 - Only network requests: the 11 CDN images above.
 - No sideways scrolling at 390 px phone width. The sidebar collapses to a menu.
+
+## MV&G sample dashboard
+
+`src/mvg/` holds a dashboard laid out like Dashboard Shell 1 but built from
+plain shadcn/ui parts, filled with the figures the current MV&G Console shows
+for its demo data. The figures are copied, not calculated, and the page says
+so. It has four candidate palettes and a light/dark switch in the header.
+
+- Zero network requests, no script errors, no sideways scrolling at 390 px.
+- On phones the tier column folds under the project name so margin stays visible.

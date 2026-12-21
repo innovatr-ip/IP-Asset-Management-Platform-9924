@@ -1,10 +1,10 @@
 import { TooltipProvider } from '@/components/ui/tooltip'
-import DashboardShell01 from '@/pages/DashboardShell01'
+import MvgDashboard from '@/mvg/MvgDashboard'
 
 function App() {
   return (
     <TooltipProvider>
-      <DashboardShell01 />
+      <MvgDashboard />
     </TooltipProvider>
   )
 }
