@@ -22,8 +22,39 @@ npm install
 npx shadcn@4.24.1 add @shadcn-studio/dashboard-shell-01 -y
 npm install @tanstack/react-table@^8
 python3 scripts/place_page.py https://shadcnstudio.com/r/radix-nova/dashboard-shell-01.json src/pages/DashboardShell01.tsx
-npm run build
+
+# Pro shells (needs EMAIL and LICENSE_KEY). --overwrite is needed because the
+# CLI otherwise stops on an overwrite prompt even with -y; it only toggles
+# "use client" lines in tracked ui/ files, so revert those with git checkout.
+for n in 09 13 15; do
+  npx shadcn@4.24.1 add @ss-blocks/dashboard-shell-$n -y --overwrite
+  python3 scripts/place_page.py https://shadcnstudio.com/r/blocks/radix-nova/dashboard-shell-$n.json src/pages/DashboardShell$n.tsx
+done
+git checkout src/components/ui
+
+# Strip remote fonts and images, recolor Shells 13 and 15 teal (rerun after every reinstall)
+python3 scripts/studio_offline_teal.py
+
+npm run build                                   # MV&G sample
+VITE_PAGE=DashboardShell15 npm run build        # one Studio page, teal palette
 ```
+
+### Shadcn Studio MCP server (optional)
+
+Works in a cloud session. Register it once per machine (user scope):
+
+```bash
+claude mcp add --transport stdio shadcn-studio-mcp --scope user -- npx -y shadcn-studio-mcp "API_KEY=$LICENSE_KEY" "EMAIL=$EMAIL"
+B=https://cdn.shadcnstudio.com/ss-assets/mcp/instructions
+curl -fsSL $B/claude-instructions.md -o CLAUDE.md
+curl --create-dirs -fsSL -o .claude/commands/cui.md $B/claude-command-cui.md \
+  -o .claude/commands/rui.md $B/claude-command-rui.md -o .claude/commands/ftc.md $B/claude-command-ftc.md
+```
+
+Run the two `curl` lines inside `ui-sandbox/`. `CLAUDE.md` and `.claude/` are
+git-ignored here. The /cui, /rui and /ftc commands load when Claude Code starts
+in `ui-sandbox/`. Note: Studio's CLAUDE.md tells the agent to run whole
+workflows without stopping to ask, so review what /cui installs afterwards.
 
 ## Gotchas found
 
@@ -45,6 +76,24 @@ npm run build
    registry answers `401 Access denied: License key and email are required`.
    A network secret doesn't help: the registry reads them from the query
    string, not from a header.
+6. **The MCP server's API key is the licence key.** On 2026-12-21 the
+   `SHADCN_MCP_API_KEY` variable held the whole onboarding command line
+   (`claude mcp add ... API_KEY=... EMAIL=...`) instead of the key, so the
+   server answered "Your license key or email is invalid" for Pro block details
+   (the free block list still worked). The key inside that command is the same
+   as `LICENSE_KEY`, so register the server with `API_KEY=$LICENSE_KEY`. The
+   variable can be removed or fixed in the environment settings.
+7. **Tailwind skips git-ignored files.** Tailwind v4 doesn't scan paths in
+   `.gitignore`, so Studio pages built with almost no styles. `src/index.css`
+   now names them with `@source`.
+8. **Studio code needs the ES2022 lib** (`Array.prototype.at`). `tsconfig.app.json`
+   targets ES2022.
+9. **Shells 13 and 15 load fonts from Google Fonts** (Onest and Geist) and Shell
+   15 loads team photos from cdn.shadcnstudio.com. `studio_offline_teal.py`
+   removes both; avatars fall back to initials or a blank circle.
+10. **`VITE_PAGE` builds bundle every installed page** (about 2 MB), because the
+   page list comes from `import.meta.glob`. Fine for comparing; the real build
+   will import one layout directly.
 
 ## Offline check (Dashboard Shell 1, free)
 
@@ -73,7 +122,23 @@ so. It has four candidate palettes and a light/dark switch in the header.
   least 5:1 on white. Caution was darkened because the first amber failed
   the 4.5:1 minimum for text.
 - **Font:** Geist, embedded in the file.
-- Still to decide: which Pro shell to base the layout on. Candidates:
-  Dashboard Shell 9, Dashboard Shell 13 and the agency dashboard
-  ("Good morning, Priya"). Blocked on 2026-12-21: the licence variables
-  weren't set in the cloud environment, so no Pro item could be installed.
+- **Layout: not chosen yet.** Three Pro shells compared below; waiting for
+  the user's pick.
+
+## Pro shell comparison (2026-12-21)
+
+All three installed with the licence, recolored teal with
+`studio_offline_teal.py` and built with `VITE_PAGE`. Each: zero network
+requests, no script errors, no sideways scrolling at 1440 px or 390 px. Figures
+are Studio demo data, not MV&G data.
+
+| | Dashboard Shell 9 | Dashboard Shell 13 | Dashboard Shell 15 |
+|---|---|---|---|
+| Studio's description | Activity and project tracking | Subscription revenue ("Tally") | Agency workspace ("Fieldwork", "Good morning, Priya") |
+| Frame | Classic left sidebar and top bar, plain shadcn tokens | Floating icon dock, large gradient hero with a goal gauge | Icon rail, top tabs, glossy raised cards |
+| Fits MV&G | Gantt-style timeline, project list, user table; closest to the current console | Goal gauge, per-plan tabs and weekly trend fit a portfolio margin view | Revenue billed, billable hours and profit margin cards, revenue vs plan, team hours; closest in subject |
+| Theming | Follows the global palette directly | Own ember palette, recolored by hue; hero gradient now teal | Own indigo palette (`--fw-*`), recolored; secondary series (sky, green, pink) left as is |
+| Weight and risk | Lightest. Studio's widget images (card logos) are blank, show alt text | Heavy custom CSS and motion; dock covers content on phones in full-page captures | Heaviest (calendar, drag board, motion). Demo numbers are random on each load |
+
+Note: Studio registry name for the agency dashboard is `dashboard-shell-15`
+(added 2026-12-18, tagged `agency-dashboard`).

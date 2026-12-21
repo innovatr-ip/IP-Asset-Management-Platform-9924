@@ -4,6 +4,11 @@
 @import "@fontsource-variable/geist";
 @import "./mvg/palettes.css";
 
+/* Studio files are git-ignored, and Tailwind skips git-ignored paths unless named here */
+@source "./pages";
+@source "./components/shadcn-studio";
+@source "./assets/svg";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

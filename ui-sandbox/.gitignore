@@ -29,3 +29,7 @@ dist-ssr
 src/components/shadcn-studio/
 src/pages/
 src/assets/svg/
+
+# Shadcn Studio MCP setup (downloaded from shadcnstudio.com; reinstall per NOTES.md)
+CLAUDE.md
+.claude/
