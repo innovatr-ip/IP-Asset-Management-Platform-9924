@@ -36,6 +36,15 @@ npm run build
 3. **Demo images load from cdn.shadcnstudio.com.** Dashboard Shell 1 requests
    11 images (avatars, logos, product shots). They must be removed or embedded
    before anything ships offline.
+4. **`place_page.py` used to fail on a fresh clone** because `src/pages/` is
+   git-ignored and doesn't exist. It now creates the folder. It also adds
+   `email` and `license_key` from the environment to the request, so it works
+   for Pro pages too.
+5. **Pro access needs `EMAIL` and `LICENSE_KEY` set as environment variables**
+   in the cloud environment's settings (or a local `.env`). Without them the
+   registry answers `401 Access denied: License key and email are required`.
+   A network secret doesn't help: the registry reads them from the query
+   string, not from a header.
 
 ## Offline check (Dashboard Shell 1, free)
 
@@ -64,4 +73,7 @@ so. It has four candidate palettes and a light/dark switch in the header.
   least 5:1 on white. Caution was darkened because the first amber failed
   the 4.5:1 minimum for text.
 - **Font:** Geist, embedded in the file.
-- Still to decide: which Pro shell to base the layout on.
+- Still to decide: which Pro shell to base the layout on. Candidates:
+  Dashboard Shell 9, Dashboard Shell 13 and the agency dashboard
+  ("Good morning, Priya"). Blocked on 2026-12-21: the licence variables
+  weren't set in the cloud environment, so no Pro item could be installed.
