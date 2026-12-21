@@ -122,8 +122,11 @@ so. It has four candidate palettes and a light/dark switch in the header.
   least 5:1 on white. Caution was darkened because the first amber failed
   the 4.5:1 minimum for text.
 - **Font:** Geist, embedded in the file.
-- **Layout: not chosen yet.** Three Pro shells compared below; waiting for
-  the user's pick.
+- **Layout: Dashboard Shell 15** (the agency dashboard, `dashboard-shell-15`),
+  chosen by the user on 2026-12-21 from the comparison below. Its demo
+  figures are placeholders: replace them with MV&G figures only, never invent
+  or derive numbers. Still to handle when adapting it: random demo numbers on
+  each load, the sky/green/pink chart series colors, and blank avatars.
 
 ## Pro shell comparison (2026-12-21)
 
