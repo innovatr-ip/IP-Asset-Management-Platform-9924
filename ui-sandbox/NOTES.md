@@ -37,6 +37,7 @@ python3 scripts/studio_offline_teal.py
 
 npm run build                                   # MV&G sample
 VITE_PAGE=DashboardShell15 npm run build        # one Studio page, teal palette
+npm run build:shell15                           # MV&G sample on the Shell 15 look
 ```
 
 ### Shadcn Studio MCP server (optional)
@@ -91,9 +92,14 @@ workflows without stopping to ask, so review what /cui installs afterwards.
 9. **Shells 13 and 15 load fonts from Google Fonts** (Onest and Geist) and Shell
    15 loads team photos from cdn.shadcnstudio.com. `studio_offline_teal.py`
    removes both; avatars fall back to initials or a blank circle.
-10. **`VITE_PAGE` builds bundle every installed page** (about 2 MB), because the
-   page list comes from `import.meta.glob`. Fine for comparing; the real build
-   will import one layout directly.
+10. **`VITE_PAGE` picks the page through a Vite alias** (`@page` in
+   `vite.config.ts`), so only that page is bundled. Pages are looked up in
+   `src/pages/` (Studio, git-ignored) and `src/mvg/shell15/` (ours).
+11. **`src/mvg/shell15/` needs the Studio files to build.** It's ours and
+   tracked, but it imports Shell 15's tokens and `Panel`. So `tsconfig.app.json`
+   excludes it and `npm run build:shell15` type-checks it separately with
+   `tsconfig.shell15.json`. A fresh clone without Studio files still passes
+   `npm run build`.
 
 ## Offline check (Dashboard Shell 1, free)
 
@@ -123,10 +129,30 @@ so. It has four candidate palettes and a light/dark switch in the header.
   the 4.5:1 minimum for text.
 - **Font:** Geist, embedded in the file.
 - **Layout: Dashboard Shell 15** (the agency dashboard, `dashboard-shell-15`),
-  chosen by the user on 2026-12-21 from the comparison below. Its demo
-  figures are placeholders: replace them with MV&G figures only, never invent
-  or derive numbers. Still to handle when adapting it: random demo numbers on
-  each load, the sky/green/pink chart series colors, and blank avatars.
+  chosen by the user on 2026-12-21 from the comparison below.
+
+## MV&G on Shell 15 (`src/mvg/shell15/MvgShell15.tsx`)
+
+Our own page in Shell 15's look: it imports Shell 15's theme tokens and `Panel`
+card, and writes its own header, figure tiles and sections. Shell 15's header
+and footer aren't used because they carry its demo brand, notifications and
+event search. Build with `npm run build:shell15`.
+
+- Every figure comes from `src/mvg/sample-data.ts`. Nothing is calculated,
+  compared or counted. Bar lengths are drawing scales only and aren't shown as
+  figures.
+- Margin colors and tier badges use the same rules as `MvgDashboard.tsx`
+  (below 0 negative, below 20% caution, otherwise positive).
+- Sections: revenue, portfolio margin, yield per hour, overhead per hour;
+  projects (labor cost, margin bar from a zero line, tier); team (loaded hourly
+  cost, initials); overhead (per year, per employee, per hour).
+- Left out because the sample has no data for them: period changes ("up
+  10.2%"), the date range picker, revenue over time, the goal gauge, the
+  calendar, the task board, deliverables and team hours. They can come back
+  once real MV&G data for them exists.
+- Light and dark theme switch in the header. Section tabs jump to sections.
+- 719 KB single file. Zero network requests, no script errors, no sideways
+  scrolling at 1440 px or 390 px, in light and dark.
 
 ## Pro shell comparison (2026-12-21)
 
