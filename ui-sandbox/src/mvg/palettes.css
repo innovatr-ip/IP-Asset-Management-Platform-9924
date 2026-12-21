@@ -4,8 +4,8 @@
    negative) are shared so margin colours mean the same in every palette. */
 
 :root {
-  --positive: oklch(0.55 0.14 155);
-  --caution: oklch(0.65 0.15 70);
+  --positive: oklch(0.5 0.13 155);
+  --caution: oklch(0.55 0.12 65);
   --negative: oklch(0.55 0.2 27);
 }
 

@@ -53,3 +53,15 @@ so. It has four candidate palettes and a light/dark switch in the header.
 
 - Zero network requests, no script errors, no sideways scrolling at 390 px.
 - On phones the tier column folds under the project name so margin stays visible.
+
+## Style decisions so far
+
+- **Accent color: teal.** Light mode `oklch(0.5 0.1 190)`, dark mode
+  `oklch(0.75 0.11 190)`. Button text contrast is 5.3:1 in light mode and
+  8.5:1 in dark mode.
+- **Status colors** (same in every palette): positive `oklch(0.5 0.13 155)`,
+  caution `oklch(0.55 0.12 65)`, negative `oklch(0.55 0.2 27)`. Each is at
+  least 5:1 on white. Caution was darkened because the first amber failed
+  the 4.5:1 minimum for text.
+- **Font:** Geist, embedded in the file.
+- Still to decide: which Pro shell to base the layout on.

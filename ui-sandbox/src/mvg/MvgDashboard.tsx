@@ -72,7 +72,7 @@ const tierStyle: Record<Tier, string> = {
 }
 
 const MvgDashboard = () => {
-  const [palette, setPalette] = useState<PaletteId>('indigo')
+  const [palette, setPalette] = useState<PaletteId>('teal')
   const [dark, setDark] = useState(false)
 
   // Set on <html> so the theme also reaches menus that render outside this tree.
